@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="SAAD2.Views.HomePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Home"
+    
+    BackgroundColor="{DynamicResource PageBackgroundColor}">
+    <VerticalStackLayout
+        Padding="30"
+        Spacing="20"
+        VerticalOptions="Center">
+        <Label
+            Margin="0,0,0,20"
+            FontAttributes="Bold"
+            FontSize="24"
+            HorizontalOptions="Center"
+            Text="Menu Principal"
+            TextColor="{DynamicResource PrimaryTextColor}" />
+
+        <Button
+            BackgroundColor="{DynamicResource AccentColor}"
+            Clicked="OnMateriasClicked"
+            Text="Gerenciar Matérias"
+            TextColor="{DynamicResource PrimaryTextColor}" />
+        <Button
+            BackgroundColor="{DynamicResource AccentColor}"
+            Clicked="OnFaltasClicked"
+            Text="Controlar Faltas"
+            TextColor="{DynamicResource PrimaryTextColor}" />
+        
+    </VerticalStackLayout>
+</ContentPage>

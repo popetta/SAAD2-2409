@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="SAAD2.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:SAAD2.Views"
+    Shell.BackgroundColor="{DynamicResource PageBackgroundColor}"
+    Shell.FlyoutBehavior="Flyout"
+    Shell.ForegroundColor="{DynamicResource PrimaryTextColor}"
+    Shell.TitleColor="{DynamicResource PrimaryTextColor}">
+
+    <FlyoutItem Title="Login" Icon="login.png">
+        <ShellContent Route="MainPage" ContentTemplate="{DataTemplate views:MainPage}" />
+    </FlyoutItem>
+
+    <Shell.TitleView>
+        <Grid ColumnDefinitions="*,Auto" VerticalOptions="Fill">
+            <Label
+                Grid.Column="0"
+                FontAttributes="Bold"
+                FontSize="18"
+                HorizontalTextAlignment="Start"
+                Text="{Binding Title, Source={RelativeSource AncestorType={x:Type views:HomePage}}}"
+                TextColor="{DynamicResource PrimaryTextColor}"
+                VerticalTextAlignment="Center" />
+
+            <Button
+                Grid.Column="1"
+                Margin="0,0,5,0"
+                Clicked="OnThemeToggleButtonClicked"
+                FontAttributes="Bold"
+                FontSize="10"
+                HeightRequest="40"
+                HorizontalOptions="End"
+                Text="Mudar Tema"
+                VerticalOptions="Center" />
+        </Grid>
+    </Shell.TitleView>
+
+    
+
+    <TabBar Route="HomePage">
+        <ShellContent Title="Home" Icon="casa.png" ContentTemplate="{DataTemplate views:HomePage}" />
+        <ShellContent Title="Matérias" Icon="book.png" ContentTemplate="{DataTemplate views:MateriasPage}" />
+        <ShellContent Title="Faltas" Icon="people.png" ContentTemplate="{DataTemplate views:FaltasPage}" />
+        <ShellContent Title="Logout" Icon="utilizador.png" ContentTemplate="{DataTemplate views:LogoutPage}" />
+    </TabBar>
+
+
+    
+    <FlyoutItem Title="Home" Icon="casa.png">
+        <ShellContent ContentTemplate="{DataTemplate views:HomePage}" />
+    </FlyoutItem>
+    <FlyoutItem Title="Matérias" Icon="book.png">
+        <ShellContent ContentTemplate="{DataTemplate views:MateriasPage}" />
+    </FlyoutItem>
+    <FlyoutItem Title="Faltas" Icon="people.png">
+        <ShellContent ContentTemplate="{DataTemplate views:FaltasPage}" />
+    </FlyoutItem>
+    <FlyoutItem Title="Logout" Icon="utilizador.png">
+        <ShellContent ContentTemplate="{DataTemplate views:LogoutPage}" />
+    </FlyoutItem>
+
+    <Shell.FlyoutHeader>
+    <Grid
+    x:Name="flyoutContent"
+    RowDefinitions="120, *, auto">
+        <Grid
+        ColumnDefinitions="auto, *"
+        ColumnSpacing="15"
+        Padding="20, 0">
+            <Border
+            HorizontalOptions="Start" VerticalOptions="Center"
+            WidthRequest="65" HeightRequest="65"
+            
+            StrokeThickness="0">
+                <Image
+                Source="boneco.png"
+                Aspect="AspectFill"
+                Background="Black"/>
+            </Border>
+
+            <VerticalStackLayout
+            Grid.Column="1"
+            VerticalOptions="Center">
+                <Label
+                Text="PROFESSOR PROFESSOR"
+                FontSize="19"
+                FontFamily="NunitoSemiBold"
+                TextColor="Black"/>
+                <Label
+                Text="PROFESSOR_@PROFESSOR"
+                FontSize="13"
+                TextColor="Gray"/>
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+        </Shell.FlyoutHeader>
+
+</Shell>
